@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using YourTechSolution.Models;
 
-public class TeamController : Controller
+namespace YourTechSolution.Controllers
 {
-    public List<Team> Teams { get; }
-
-    public IActionResult Index()
+    public class TeamController : Controller
+    {
+        public IActionResult Index()
     {
         var teamList = InitializeTeam(); // Replace this with logic to get the team list
         var teamViewModel = new TeamViewModel { Teams = teamList };
@@ -22,7 +22,8 @@ public class TeamController : Controller
             new Team { Name = "Jane Doe", Position = "Designer", Image = "Guy.jpg" },
             new Team { Name = "Anne Doe", Position = "Administrator", Image = "Guy.jpg" },
             new Team { Name = "Sia Doe", Position = "Technician", Image = "Guy.jpg" }
-            
+
         };
+    }
     }
 }
